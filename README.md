@@ -1,4 +1,19 @@
-# drift-aware-serving
+<h1 align="center">drift-aware-serving</h1>
+
+<p align="center">
+  <em>A FastAPI model server that monitors its own input distribution &mdash; PSI drift detection computed at Prometheus scrape time, with no sidecar and no batch job.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/tests-14%20passing-2ea043" alt="14 tests passing">
+  <img src="https://img.shields.io/badge/FastAPI-0.141-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Prometheus-scrape--time%20PSI-E6522C?logo=prometheus&logoColor=white" alt="Prometheus scrape-time PSI">
+  <img src="https://img.shields.io/badge/held--out%20AUC-0.858-8b5cf6" alt="Held-out AUC 0.858">
+  <img src="https://img.shields.io/badge/license-MIT-3fb950" alt="MIT license">
+</p>
+
+---
 
 A FastAPI model server that treats observability as part of the model, not an
 afterthought: Prometheus metrics, latency SLO histograms, and **sliding-window
