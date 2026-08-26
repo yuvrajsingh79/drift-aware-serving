@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/
+*.egg-info/
+.venv/
+venv/
+.env
+.DS_Store
+nohup.out

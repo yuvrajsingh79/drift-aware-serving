@@ -1,0 +1,43 @@
+groups:
+  - name: model-serving
+    rules:
+      - alert: FeatureDriftMajor
+        expr: model_server_feature_psi > 0.25
+        for: 15m
+        labels:
+          severity: page
+        annotations:
+          summary: 'Feature {{ $labels.feature }} PSI {{ $value | printf "%.2f" }} — major shift vs training reference'
+          description: >
+            Live distribution of {{ $labels.feature }} has moved past the
+            PSI 0.25 threshold for 15 minutes. Check upstream data sources
+            before trusting model scores; consider retrain or rollback.
+
+      - alert: PredictionDriftMajor
+        expr: model_server_prediction_psi > 0.25
+        for: 15m
+        labels:
+          severity: page
+        annotations:
+          summary: "Predicted-score distribution PSI {{ $value | printf \"%.2f\" }} exceeds 0.25"
+
+      - alert: PredictLatencyP99High
+        expr: >
+          histogram_quantile(0.99,
+            rate(model_server_predict_latency_seconds_bucket[5m])) > 0.25
+        for: 10m
+        labels:
+          severity: warn
+        annotations:
+          summary: "p99 /predict latency above 250 ms for 10 minutes"
+
+      - alert: PredictErrorRate
+        expr: >
+          sum(rate(model_server_predict_requests_total{status="error"}[5m]))
+            /
+          sum(rate(model_server_predict_requests_total[5m])) > 0.01
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "More than 1% of /predict requests erroring"
